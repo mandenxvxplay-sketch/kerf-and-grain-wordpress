@@ -1,0 +1,15 @@
+# Kerf & Grain v1.1.0 — 19 December browser regression
+## What was tested
+The exact 18,126-byte theme ZIP (SHA-256 0fec3638f38a5e2ec3e39e66007068d5ab38d52c53c648b69c085b061e56d6b5) from the owner's verified export was installed into a clean, temporary WordPress Playground. WordPress 6.9.12 / PHP 8.3.37, Chrome. This avoids full-site browser storage import; the title, Home, Contact and Main navigation were recreated in the copy, not edited on the original laptop. No public site was touched. Earlier static checker: 109 passes, 0 failures.
+## Browser results
+- Passed: site title and wordmark say Kerf & Grain. Home and Contact are reachable; tested real Contact navigation, Services hash, and matching site-aware enquiry links in rendered markup. Back-to-top anchor exists; its activation was not separately tested.
+- Passed: one header, main, footer, and public Skip to content link on both pages. Skip points at #content; effective keyboard focus transfer not established (active element was BODY in the selected interaction), so recheck by Tab/Enter.
+- Passed: six cards form one grid. At 768 CSS px (753px usable), two columns and no horizontal overflow.
+- Failed: 360 CSS px (345px usable), one-column cards but homepage scroll width 536px. Overflow originates at .kg-figure-panel and figcaption. At 1440 CSS px, no horizontal overflow, but two columns instead of three: 700px grid width, two 338px columns, 24px gap. An 18rem minimum needs over 900px for a third track.
+- Passed: at 360 CSS px, mobile navigation opens with Enter, closes with Escape and returns focus to Open menu.
+- Passed: empty form displays field-specific errors and focuses name; malformed email focuses email with an associated error; correction + Enter displays focused local preview; new page load clears fields and preview. Playground captured zero outbound mail. A full network/Local Storage trace was not performed.
+- Not run: rendered contrast audit, Site Editor save/reload edit persistence, JS-off fallback, cross-browser physical mobile, and a production/subdirectory server check. Scoped Playground links are not a production server test.
+## Narrow Qwen correction, not implemented
+1. Keep the existing artwork. Make the actual .kg-figure-panel block shrink to the available content width, with min-inline-size:0, appropriate max-inline-size and a wrapping caption. Do not mask overflow on body. Confirm the page scroll width equals usable viewport width at 360 and 390 CSS px.
+2. Give the service-grid block enough width at desktop without changing global content size; cap it to the existing wide content width and preserve the gap and editable groups. Confirm exactly 1 × 6 at 360, 2 × 3 at 768 and 3 × 2 at 1440. Confirm intermediate widths and Contact still work.
+3. Recheck public skip-link focus using keyboard from clean navigation. Keep the single link, add only the smallest compatible focus correction if needed, and retain focus-ring and native Escape behavior. Recheck save persistence and record test results before replacing the review media.
